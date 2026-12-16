@@ -85,10 +85,10 @@ def inference_scs(device, data_dir, model_path, batch_size=4, layers=[3, 4, 6, 3
         num_classes=3,
     ).to(device)
 
-    model1.load_state_dict(torch.load(f'{model_path}/nfn_1.pth', map_location=device))
+    model1.load_state_dict(torch.load(f'{model_path}/scs.pth', map_location=device))
     model1.eval()
 
-    model2 = ResNet(
+    """model2 = ResNet(
         block="bottleneck",
         layers=layers,
         block_inplanes=[64, 128, 256, 512],
@@ -98,7 +98,7 @@ def inference_scs(device, data_dir, model_path, batch_size=4, layers=[3, 4, 6, 3
     ).to(device)
 
     model2.load_state_dict(torch.load(f'{model_path}/nfn_2.pth', map_location=device))
-    model2.eval()
+    model2.eval()"""
 
     """model3 = ResNet(
         block="bottleneck",
@@ -144,12 +144,12 @@ def inference_scs(device, data_dir, model_path, batch_size=4, layers=[3, 4, 6, 3
             labels = batch["label"]
 
             outputs1 = model1(inputs) 
-            outputs2 = model2(inputs) 
+            #outputs2 = model2(inputs) 
             #outputs3 = model3(inputs) 
             #outputs4 = model4(inputs) 
             #outputs5 = model5(inputs) 
 
-            outputs = (outputs1 + outputs2)/2 #+ outputs3 + outputs4 + outputs5)/5
+            outputs = outputs1 #+ outputs2 + outputs3 + outputs4 + outputs5)/5
             
             outputs = list(outputs.softmax(dim = 1).cpu().numpy())
             
